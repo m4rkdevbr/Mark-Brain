@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import Avatar from '../components/Avatar';
 import { generateChatResponse } from '../lib/gemini';
 import { Menu, Bell, Send, Mic, Paperclip } from 'lucide-react';
 
@@ -24,12 +25,14 @@ export default function ChatDashboard() {
     if (!input.trim()) return;
     
     const userMessage = input;
+    // The first message is the local greeting, not part of the model conversation.
+    const history = messages.slice(1);
     setMessages(prev => [...prev, { role: 'user', text: userMessage }]);
     setInput('');
     setLoading(true);
 
     try {
-      const response = await generateChatResponse(userMessage);
+      const response = await generateChatResponse(userMessage, history);
       setMessages(prev => [...prev, { role: 'model', text: response }]);
     } catch (error) {
       console.error(error);
@@ -54,7 +57,7 @@ export default function ChatDashboard() {
             <Bell size={24} />
             <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border border-background-dark"></span>
           </button>
-          <img src={user?.photoURL || "https://picsum.photos/seed/avatar/150/150"} alt="User" className="rounded-full w-9 h-9 border border-white/20" />
+          <Avatar name={user?.displayName} src={user?.photoURL} className="w-9 h-9 text-sm border border-white/20" />
         </div>
       </header>
 

@@ -13,19 +13,22 @@ export function getGeminiAI(): GoogleGenAI {
   return aiInstance;
 }
 
-export async function generateChatResponse(message: string, history: {role: string, parts: {text: string}[]}[] = []) {
+export type ChatTurn = { role: 'user' | 'model'; text: string };
+
+const CHAT_MODEL = process.env.GEMINI_CHAT_MODEL || "gemini-3.1-pro-preview";
+const SYSTEM_PROMPT =
+  "You are Aurora, a personal AI workspace assistant. Be concise, cite which skill or agent you would use, and ask before taking actions.";
+
+/** Sends a message with the prior turns so Aurora keeps the conversation context. */
+export async function generateChatResponse(message: string, history: ChatTurn[] = []) {
   const ai = getGeminiAI();
   const chat = ai.chats.create({
-    model: "gemini-3.1-pro-preview",
-    config: {
-      systemInstruction: "You are Aurora, a helpful AI assistant.",
-    },
+    model: CHAT_MODEL,
+    config: { systemInstruction: SYSTEM_PROMPT },
+    history: history.map((turn) => ({ role: turn.role, parts: [{ text: turn.text }] })),
   });
-  
-  // Send history if needed (not directly supported by chats.create, but we can simulate or use generateContent)
-  // For simplicity, we'll just send the message.
   const response = await chat.sendMessage({ message });
-  return response.text;
+  return response.text ?? "";
 }
 
 export async function editImage(imageBytes: string, mimeType: string, prompt: string) {
