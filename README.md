@@ -107,5 +107,4 @@ This is a client-only prototype: the Gemini key is injected at build time and is
 
 ## Author
 
-**Fábio Mirante** — AI & full-stack developer
-[LinkedIn](https://www.linkedin.com/in/m4rkdev/) · [GitHub](https://github.com/m4rkdevbr)
+**Fábio Marques**, Full-Stack & AI Engineer · [LinkedIn](https://www.linkedin.com/in/m4rkdev/) · [GitHub](https://github.com/m4rkdevbr)

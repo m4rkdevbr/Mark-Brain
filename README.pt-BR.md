@@ -107,5 +107,4 @@ Este é um protótipo só de cliente: a chave do Gemini é injetada no build e f
 
 ## Autor
 
-**Fábio Mirante** — desenvolvedor de IA e full-stack
-[LinkedIn](https://www.linkedin.com/in/m4rkdev/) · [GitHub](https://github.com/m4rkdevbr)
+**Fábio Marques**, Full-Stack & AI Engineer · [LinkedIn](https://www.linkedin.com/in/m4rkdev/) · [GitHub](https://github.com/m4rkdevbr)
