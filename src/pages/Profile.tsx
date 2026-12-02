@@ -1,4 +1,5 @@
 import { useAuth } from '../contexts/AuthContext';
+import Avatar from '../components/Avatar';
 import { ArrowLeft, Edit2, User, Shield, EyeOff, Moon, Bell, Globe, Info, Terminal, LogOut, CheckCircle2 } from 'lucide-react';
 
 export default function Profile() {
@@ -22,7 +23,7 @@ export default function Profile() {
         <div className="relative group">
           <div className="absolute -inset-1 bg-gradient-to-r from-aurora-blue to-aurora-purple rounded-full blur opacity-40 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
           <div className="relative w-28 h-28 rounded-full border-4 border-background-dark overflow-hidden bg-background-dark">
-            <img src={user?.photoURL || "https://picsum.photos/seed/avatar/150/150"} alt="Profile" className="w-full h-full object-cover" />
+            <Avatar name={user?.displayName} src={user?.photoURL} className="w-full h-full text-3xl" />
           </div>
           <button className="absolute bottom-1 right-1 bg-primary p-2 rounded-full shadow-lg border-2 border-background-dark">
             <Edit2 size={14} className="text-white" />

@@ -1,6 +1,7 @@
 import { Outlet, NavLink } from 'react-router-dom';
 import { Home, Brain, LineChart, User, Settings, Database, History, Terminal } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import Avatar from './Avatar';
 
 export default function Layout() {
   const { user, logout } = useAuth();
@@ -10,14 +11,14 @@ export default function Layout() {
       {/* Sidebar */}
       <aside className="w-64 flex-shrink-0 border-r border-white/10 bg-background-dark/50 backdrop-blur-xl flex flex-col hidden md:flex">
         <div className="p-6 flex flex-col items-center gap-4 border-b border-white/10">
-          <img src={user?.photoURL || "https://picsum.photos/seed/avatar/150/150"} alt="User Avatar" className="w-16 h-16 rounded-full border-2 border-primary/50" />
+          <Avatar name={user?.displayName} src={user?.photoURL} className="w-16 h-16 text-xl border-2 border-primary/50" />
           <div className="text-center">
             <h2 className="font-bold text-lg">{user?.displayName || "User"}</h2>
             <p className="text-xs text-slate-400">{user?.email}</p>
           </div>
         </div>
         <nav className="flex-1 overflow-y-auto p-4 space-y-2">
-          <NavLink to="/" className={({isActive}) => `flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-primary/20 text-primary border-l-4 border-primary' : 'hover:bg-white/5 text-slate-400'}`}>
+          <NavLink to="/" end className={({isActive}) => `flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-primary/20 text-primary border-l-4 border-primary' : 'hover:bg-white/5 text-slate-400'}`}>
             <Home size={20} />
             <span className="font-medium">Chat</span>
           </NavLink>
@@ -62,7 +63,7 @@ export default function Layout() {
 
       {/* Mobile Bottom Nav */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 glass-card border-t border-glass-border px-4 pb-6 pt-3 flex justify-around bg-background-dark/90 backdrop-blur-xl">
-        <NavLink to="/" className={({isActive}) => `flex flex-col items-center gap-1 ${isActive ? 'text-primary' : 'text-slate-500'}`}>
+        <NavLink to="/" end className={({isActive}) => `flex flex-col items-center gap-1 ${isActive ? 'text-primary' : 'text-slate-500'}`}>
           <Home size={24} />
           <p className="text-[10px] font-medium uppercase tracking-wider">Home</p>
         </NavLink>
